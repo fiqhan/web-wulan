@@ -75,7 +75,7 @@ export default function HeroSection() {
             <div className="relative mx-auto h-[280px] w-full max-w-[420px]">
               {/* Simple illustration: reuse existing public assets */}
               <Image
-                src="/file.svg"
+                src="/data/images/wulan.jpg"
                 alt="ilustrasi hangat"
                 width={420}
                 height={420}
