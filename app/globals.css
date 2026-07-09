@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/*
+  Palet tema (Pinterest-style):
+  Soft Sage, Warm Beige, Cream, White, Dusty Green + aksen emas lembut.
+  Mengikuti prefers-color-scheme (tanpa toggle manual).
+*/
+
+:root {
+  /* Palette request terbaru (Soft Luxury / Pinterest Aesthetic) */
+  --primary: #f7c8d0; /* Soft Pink */
+  --secondary: #fff6e5; /* Warm Cream */
+  --accent: #ffd166; /* Golden Sunshine */
+  --accent2: #b8e4c9; /* Soft Mint */
+  --accent3: #a7d8f0; /* Sky Blue */
+  --background: #fffdf8;
+  --card: #ffffff;
+  --gold: #e8be6a;
+
+  /* Mapping ke variabel lama agar komponen tetap kompatibel */
+  --sage-50: #fff0f5;
+  --sage-100: #ffe5ee;
+  --sage-200: #f4d7e0;
+  --sage-700: #5b4a56;
+  --sage-800: #3b2f37;
+
+  --beige-50: #fff6e5;
+  --beige-100: #ffeed0;
+
+  --cream: #fff6e5;
+  --white: #ffffff;
+
+  --dusty: #6f7f6e;
+
+  --bg: var(--background);
+  --panel: rgba(255, 255, 255, 0.6);
+  --text: #2a2a2a;
+  --muted: rgba(42, 42, 42, 0.68);
+  --border: rgba(60, 35, 50, 0.16);
+}
+
+/*
+  Catatan: Tema dibuat selalu cerah (sesuai permintaan).
+  Kita samakan nilai dark dengan light agar tidak ada nuansa mendekati hitam.
+*/
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #fffdf8;
+    --panel: rgba(255, 255, 255, 0.6);
+    --text: #2a2a2a;
+    --muted: rgba(42, 42, 42, 0.68);
+    --border: rgba(60, 35, 50, 0.16);
+  }
+}
+
+@theme inline {
+  --font-playfair: var(--font-playfair);
+  --font-poppins: var(--font-poppins);
+
+  --color-base: var(--bg);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-panel: var(--panel);
+  --color-border: var(--border);
+
+  /* Tailwind-friendly aliases */
+  --color-sage-800: var(--sage-800);
+  --color-sage-700: var(--sage-700);
+  --color-gold: var(--gold);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    var(--font-poppins),
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Helvetica,
+    Arial,
+    "Apple Color Emoji",
+    "Segoe UI Emoji";
+}
+
+::selection {
+  background: rgba(217, 183, 124, 0.35);
+}
+
+/* Utility classes used by components */
+.text-sage-800 {
+  color: var(--sage-800);
+}
+.text-sage-100 {
+  color: var(--sage-50);
+}
+
+.bg-base {
+  background: var(--bg);
+}
+.text-base {
+  color: var(--text);
+}
